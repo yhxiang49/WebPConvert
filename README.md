@@ -46,4 +46,4 @@ pip install Pillow
 
 ---
 
-*Power by Python & Pillow | 2024*
+*Power by https://www.semot.com & Pillow | 2026*

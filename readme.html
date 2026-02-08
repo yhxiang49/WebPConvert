@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNG 转 WebP 右键工具使用说明</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f8f9fa;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2d3436;
+            border-bottom: 2px solid #00b894;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        h2 {
+            color: #0984e3;
+            margin-top: 30px;
+            font-size: 1.4em;
+        }
+        .icon { margin-right: 10px; }
+        code {
+            background-color: #f1f2f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #d63031;
+        }
+        .code-block {
+            background-color: #2d3436;
+            color: #dfe6e9;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .step {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        .step::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00b894;
+            font-weight: bold;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #636e72;
+        }
+        .badge {
+            display: inline-block;
+            background: #00b894;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1><span class="icon">🖼️</span> 图片转 WebP 右键工具</h1>
+    <p>这是一个轻量级的 Windows 增强脚本，旨在通过右键菜单快速将 PNG、JPG、JPEG 图片转换为 WebP 格式。</p>
+
+    <h2>1. 环境准备</h2>
+    <p>在使用本工具前，请确保您的电脑已准备好以下环境：</p>
+    <div class="step">安装 <strong>Python 3.x</strong> (安装时请务必勾选 "Add Python to PATH")</div>
+    <div class="step">安装图片处理库：打开命令行输入以下命令
+        <div class="code-block">pip install Pillow</div>
+    </div>
+
+    <h2>2. 文件结构</h2>
+    <p>请确保以下文件存放在同一个文件夹内（例如 <code>D:\Tools\Converter</code>）：</p>
+    <ul>
+        <li><code>convert.py</code> <span class="badge">核心逻辑</span></li>
+        <li><code>install.py</code> <span class="badge">安装程序</span></li>
+        <li><code>uninstall.py</code> <span class="badge">卸载程序</span></li>
+        <li><code>icon.ico</code> <span class="badge">自定义图标（可选）</span></li>
+    </ul>
+
+    <h2>3. 安装与使用</h2>
+    <div class="step"><strong>安装：</strong> 右键点击 <code>install.py</code>，选择 <strong>“以管理员身份运行”</strong>。</div>
+    <div class="step"><strong>使用：</strong> 找到任意 <code>.png</code>、<code>.jpg</code> 或 <code>.jpeg</code> 图片，点击右键。</div>
+    <div class="step"><strong>执行：</strong> 选择菜单中的 <strong>“转为 WebP”</strong> 即可。</div>
+    
+    <div class="note">
+        <strong>Windows 11 用户注意：</strong><br>
+        如果您使用的是 Windows 11 默认菜单，可能需要先点击底部的 <strong>“显示更多选项”</strong> 才能看到“转为 WebP”。
+    </div>
+    
+    <div class="note">
+        <strong>自定义图标：</strong><br>
+        如果想使用自定义图标，请将图标文件命名为 <code>icon.ico</code>（或 <code>icon.png</code>、<code>icon.jpg</code>、<code>icon.jpeg</code>）并放在脚本同目录下，然后重新运行 <code>install.py</code>。
+    </div>
+
+    <h2>4. 卸载</h2>
+    <p>如果您不再需要此功能，只需运行 <code>uninstall.py</code>。它将自动清理注册表残留，随后您可以放心删除整个脚本文件夹。</p>
+
+    <h2>5. 注意事项</h2>
+    <ul>
+        <li>转换过程中不会弹出命令行窗口（静默处理）。</li>
+        <li>转换后的 WebP 文件将保存在原图片同一目录下。</li>
+        <li><strong>请勿在安装后移动脚本文件夹</strong>。如果必须移动，请移动后重新运行一次 <code>install.py</code>。</li>
+    </ul>
+</div>
+
+<div class="footer">
+    Power by semot.com & Pillow | 2026
+</div>
+
+</body>
+</html>
